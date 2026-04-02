@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RETH OFFICIAL — ULTIMATE EXECUTOR HUB</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        :root { --bg-black: #000000; }
+        * { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-black); 
+            color: #ffffff; 
+            margin: 0;
+            overflow-x: hidden;
+        }
+        #three-canvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+        .gradient-gold {
+            background: linear-gradient(180deg, #FFFFFF 0%, #B8B8B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Cinzel', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(25px);
+            border-radius: 35px;
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-12px);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .status-pill {
+            padding: 4px 14px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .is-working { background: rgba(34, 197, 94, 0.1); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.2); }
+        .dot { width: 6px; height: 6px; border-radius: 50%; }
+        .dot-green { background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+        
+        .btn-download {
+            background: #ffffff;
+            color: #000;
+            font-weight: 800;
+            padding: 12px 30px;
+            border-radius: 15px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-download:hover { background: #d4d4d4; transform: scale(1.05); }
+
+        .bypass-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.4s ease;
+        }
+        .bypass-input:focus {
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .brand-logo { font-family: 'Cinzel', serif; font-weight: 900; }
+    </style>
+</head>
+<body>
+    <div id="three-canvas"></div>
+
+    <nav class="fixed top-0 w-full z-50 px-8 md:px-16 py-8 flex justify-between items-center bg-black/30 backdrop-blur-xl border-b border-white/5">
+        <div class="flex items-center gap-4 cursor-pointer" onclick="window.scrollTo(0,0)">
+            <div class="w-10 h-10 bg-white rounded-2xl flex items-center justify-center text-black font-black text-xs shadow-xl">RE</div>
+            <span class="brand-logo text-sm tracking-[0.3em] uppercase">RETH OFFICIAL</span>
+        </div>
+        <div class="hidden md:flex gap-10 text-[10px] font-bold tracking-[0.4em] uppercase text-zinc-500 items-center">
+            <a href="#" class="hover:text-white transition">Dashboard</a>
+            <a href="#directory" class="hover:text-white transition text-zinc-300">Executors</a>
+            <a href="#bypass-section" class="hover:text-white transition">Bypass</a>
+            <a href="https://discord.gg/4PfsvMXeQ8" target="_blank" class="text-white border border-white/20 px-6 py-2 rounded-full hover:bg-white hover:text-black transition duration-500">Join Discord</a>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex flex-col items-center justify-center text-center px-6 z-10">
+        <div class="status-pill is-working mb-10 animate-pulse">
+            <div class="dot dot-green animate-ping"></div> ALL SYSTEMS OPERATIONAL
+        </div>
+        <h1 class="gradient-gold text-6xl md:text-9xl font-black mb-8 tracking-tighter leading-none uppercase">
+            AUTHENTICATE<br>EXECUTORS
+        </h1>
+        <p class="text-zinc-500 text-[11px] md:text-sm max-w-xl leading-relaxed mb-16 tracking-[0.2em] uppercase font-semibold">
+            "Elite Android Performance Hub & Bypass Gateway."
+        </p>
+        <a href="#directory" class="text-zinc-700 text-[10px] tracking-[1.5em] uppercase font-black hover:text-white transition-all duration-700 underline underline-offset-8">
+            Begin Decryption ↓
+        </a>
+    </section>
+
+    <section id="directory" class="relative z-10 max-w-6xl mx-auto px-6 py-32 border-t border-white/5">
+        <div class="mb-20 text-left">
+            <h2 class="text-5xl md:text-7xl font-black mb-4 tracking-tighter uppercase">Software<br>Directory.</h2>
+            <p class="text-zinc-600 text-[11px] tracking-[0.5em] uppercase font-bold italic">Verified Terminal Interface</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            
+            <div class="glass-card p-12 flex flex-col gap-10">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-7">
+                        <div class="w-16 h-16 bg-zinc-900 rounded-2xl flex items-center justify-center border border-white/5 shadow-inner overflow-hidden">
+                            <img src="https://i.ibb.co/5hdtLLY/delta.png" class="w-10 h-10 object-contain">
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black tracking-tight">Delta</h4>
+                            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-wider">Ver: 2.645</p>
+                        </div>
+                    </div>
+                    <div class="status-pill is-working"><div class="dot dot-green"></div> WORKING</div>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/5 pt-8">
+                    <span class="text-zinc-500 text-[10px] font-bold tracking-widest uppercase">MOBILE EXEC</span>
+                    <button onclick="download_delta()" class="btn-download">Download</button>
+                </div>
+            </div>
+
+            <div class="glass-card p-12 flex flex-col gap-10">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-7">
+                        <div class="w-16 h-16 bg-red-950/20 rounded-2xl flex items-center justify-center border border-red-900/40 shadow-inner overflow-hidden">
+                            <img src="https://i.ibb.co/HVyt3V1/CodeX.webp" class="w-10 h-10 object-contain">
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black tracking-tight">Codex</h4>
+                            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-wider">Ver: Latest</p>
+                        </div>
+                    </div>
+                    <div class="status-pill is-working"><div class="dot dot-green"></div> WORKING</div>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/5 pt-8">
+                    <span class="text-zinc-500 text-[10px] font-bold tracking-widest uppercase">HIGH SPEED</span>
+                    <button onclick="download_codex()" class="btn-download">Download</button>
+                </div>
+            </div>
+
+            <div class="glass-card p-12 flex flex-col gap-10">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-7">
+                        <div class="w-16 h-16 bg-blue-950/30 rounded-2xl flex items-center justify-center border border-blue-900/40 shadow-inner overflow-hidden">
+                            <img src="https://i.ibb.co/0JXWD78/arceusx.png" class="w-10 h-10 object-contain">
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black tracking-tight">Arceus X</h4>
+                            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-wider">Ver: Recent</p>
+                        </div>
+                    </div>
+                    <div class="status-pill is-working"><div class="dot dot-green"></div> WORKING</div>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/5 pt-8">
+                    <span class="text-zinc-500 text-[10px] font-bold tracking-widest uppercase">VERIFIED</span>
+                    <button onclick="download_arceus()" class="btn-download">Download</button>
+                </div>
+            </div>
+
+            <div class="glass-card p-12 flex flex-col gap-10">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-7">
+                        <div class="w-16 h-16 bg-cyan-950/30 rounded-2xl flex items-center justify-center border border-cyan-900/40 shadow-inner overflow-hidden">
+                            <img src="https://i.ibb.co/PZG27RtV/cropped-New-Trigon-with-Shadow-png.webp" class="w-10 h-10 object-contain">
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black tracking-tight">Trigon Evo</h4>
+                            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-wider">Ver: Stable</p>
+                        </div>
+                    </div>
+                    <div class="status-pill is-working"><div class="dot dot-green"></div> WORKING</div>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/5 pt-8">
+                    <span class="text-zinc-500 text-[10px] font-bold tracking-widest uppercase">KEYLESS ACCESS</span>
+                    <button onclick="download_trigon()" class="btn-download">Download</button>
+                </div>
+            </div>
+
+            <div class="glass-card p-12 flex flex-col gap-10">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-7">
+                        <div class="w-16 h-16 bg-purple-950/30 rounded-2xl flex items-center justify-center border border-purple-900/40 shadow-inner overflow-hidden">
+                            <img src="https://i.ibb.co/twdKq5hn/IMG-3693.jpg" class="w-10 h-10 object-contain">
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black tracking-tight">Ronix</h4>
+                            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-wider">Ver: New</p>
+                        </div>
+                    </div>
+                    <div class="status-pill is-working"><div class="dot dot-green"></div> WORKING</div>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/5 pt-8">
+                    <span class="text-zinc-500 text-[10px] font-bold tracking-widest uppercase">NEW RELEASE</span>
+                    <button onclick="download_ronix()" class="btn-download">Download</button>
+                </div>
+            </div>
+
+            <div class="glass-card p-12 flex flex-col gap-10">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-7">
+                        <div class="w-16 h-16 bg-green-950/30 rounded-2xl flex items-center justify-center border border-green-900/40 shadow-inner overflow-hidden">
+                            <img src="https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/ad789f5f19f8483da06d1f6a0a8ab9bc" class="w-10 h-10 object-contain">
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black tracking-tight">Xeno</h4>
+                            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-wider">Ver: Script</p>
+                        </div>
+                    </div>
+                    <div class="status-pill is-working"><div class="dot dot-green"></div> WORKING</div>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/5 pt-8">
+                    <span class="text-zinc-500 text-[10px] font-bold tracking-widest uppercase">STABLE</span>
+                    <button onclick="download_xeno()" class="btn-download">Download</button>
+                </div>
+            </div>
+
+            <div class="glass-card p-12 flex flex-col gap-10">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-7">
+                        <div class="w-16 h-16 bg-orange-950/30 rounded-2xl flex items-center justify-center border border-orange-900/40 shadow-inner overflow-hidden">
+                            <img src="https://livevelocity.vercel.app/velocity.png" class="w-10 h-10 object-contain">
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-black tracking-tight">Velocity</h4>
+                            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-wider">Ver: Fast</p>
+                        </div>
+                    </div>
+                    <div class="status-pill is-working"><div class="dot dot-green"></div> WORKING</div>
+                </div>
+                <div class="flex justify-between items-center border-t border-white/5 pt-8">
+                    <span class="text-zinc-500 text-[10px] font-bold tracking-widest uppercase">OPTIMIZED</span>
+                    <button onclick="download_velocity()" class="btn-download">Download</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="bypass-section" class="relative z-10 max-w-5xl mx-auto px-6 py-40 border-t border-white/5">
+        <div class="text-center mb-20">
+            <h2 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase">Link<br>Decryption</h2>
+            <p class="text-zinc-600 text-[10px] tracking-[0.5em] uppercase font-bold italic">Bypass Gateway v1.0 — SECURED</p>
+        </div>
+
+        <div class="glass-card p-10 md:p-16 max-w-3xl mx-auto">
+            <div class="flex flex-col gap-8">
+                <input type="text" id="target-link" placeholder="Paste linkvertise / key link here..." 
+                       class="bypass-input w-full rounded-2xl p-6 text-sm focus:outline-none font-mono text-zinc-300">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <button id="btn-run" onclick="executeBypass()" class="btn-download py-5">BYPASS NOW</button>
+                    <button onclick="clearBypass()" class="border border-white/10 rounded-2xl text-[9px] font-black text-zinc-500 hover:bg-white/5 transition uppercase">Reset System</button>
+                </div>
+
+                <div class="bg-black/40 rounded-2xl p-6 border border-white/5 font-mono text-[10px]">
+                    <div id="status-log" class="text-zinc-500 italic">Waiting for decryption request...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="relative z-10 py-32 px-10 border-t border-white/5 bg-black text-center">
+        <div class="brand-logo text-xl mb-4">RETH OFFICIAL</div>
+        <p class="text-zinc-800 text-[9px] tracking-[0.5em] uppercase font-bold italic">© 2026 PRIVATE HUB TERMINAL.</p>
+    </footer>
+
+    <script>
+        // --- 3D BACKGROUND ---
+        let scene, camera, renderer, shapes = [];
+        function init3D() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            document.getElementById('three-canvas').appendChild(renderer.domElement);
+            const geometries = [new THREE.IcosahedronGeometry(0.8, 0), new THREE.OctahedronGeometry(0.8, 0)];
+            for(let i = 0; i < 40; i++) {
+                const material = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.15 });
+                const mesh = new THREE.Mesh(geometries[Math.floor(Math.random()*geometries.length)], material);
+                mesh.position.set((Math.random()-0.5)*45, (Math.random()-0.5)*45, (Math.random()-0.5)*20);
+                mesh.userData = { rot: (Math.random()-0.5)*0.012, float: (Math.random()*0.015) + 0.005 };
+                shapes.push(mesh); scene.add(mesh);
+            }
+            camera.position.z = 15;
+            animate();
+        }
+        function animate() {
+            requestAnimationFrame(animate);
+            shapes.forEach(s => { s.rotation.x += s.userData.rot; s.rotation.y += s.userData.rot; s.position.y += s.userData.float; if (s.position.y > 20) s.position.y = -20; });
+            renderer.render(scene, camera);
+        }
+        window.onload = init3D;
+        window.onresize = () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); };
+
+        // --- BYPASS LOGIC ---
+        async function executeBypass() {
+            const urlInput = document.getElementById('target-link').value;
+            const log = document.getElementById('status-log');
+            const btn = document.getElementById('btn-run');
+            if(!urlInput) { log.innerHTML = "<span class='text-red-500'>[ERROR] Please provide a URL.</span>"; return; }
+            btn.disabled = true; btn.innerHTML = "DECRYPTING...";
+            try {
+                const MY_API_URL = "ใส่_URL_API_ของคุณที่นี่";
+                const response = await fetch(`${MY_API_URL}?url=${encodeURIComponent(urlInput)}`);
+                const data = await response.json();
+                if(data.result || data.key) {
+                    const result = data.result || data.key;
+                    log.innerHTML = `<span class='text-green-400'>[SUCCESS] ${result}</span>`;
+                    navigator.clipboard.writeText(result); alert("Key Copied!");
+                } else { log.innerHTML = "<span class='text-yellow-500'>[WARNING] No data returned.</span>"; }
+            } catch (e) { log.innerHTML = `<span class='text-red-500'>[FATAL] Error.</span>`; }
+            finally { btn.disabled = false; btn.innerHTML = "BYPASS NOW"; }
+        }
+        function clearBypass() { document.getElementById('target-link').value = ''; document.getElementById('status-log').innerHTML = 'Waiting for decryption request...'; }
+
+        // --- DOWNLOAD FUNCTIONS ---
+        function download_delta() { window.location.href = "https://drive.google.com/file/d/1zyei8JRg5FiyXyjdPxl9Vx6X7Hu9VDBG/view?usp=drive_link"; }
+        function download_codex() { window.location.href = "https://drive.google.com/file/d/1F2UqG_f_d8Kjt2WuEWUXoFWWBVTVWaPo/view?usp=sharing"; }
+        function download_arceus() { window.location.href = "https://drive.google.com/file/d/1NouGjrZ7XYG4ZqZtaMX-cHpn6EKvgtCJ/view?usp=sharing"; }
+        function download_trigon() { window.location.href = "https://drive.google.com/file/d/1r3XWOciYSoaXG1Vx7bs98b1U56OPglMH/view?usp=sharing"; }
+        function download_ronix() { window.location.href = "https://drive.google.com/file/d/1tPJ-KJ2Es-b3kjF0HD82F5DySlrv2gZn/view?usp=sharing"; }
+        function download_xeno() { window.location.href = "https://drive.google.com/file/d/1O2kumWnc4BSE5SNvijCE0ODeXAk3BRU7/view?usp=sharing"; }
+        function download_velocity() { window.location.href = "https://drive.google.com/file/d/1rg8Cdf8CjNtOJfkgGBBa-scgqsNRKLlM/view?usp=sharing"; }
+    </script>
+</body>
+</html>
